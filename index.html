@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text to Speech converter</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            letter-spacing: 1.5;
+            border: none;
+            outline: none;
+            color: white;
+        }
+        body{
+            background: linear-gradient(45deg, rgb(0, 209, 224), rgb(148, 0, 216));
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .container{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            flex-direction: column;
+            height: 80%;
+            width: 80%;
+            background: rgba(0,0,0,0.05);
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            position: relative;
+        }
+        h2{
+            position: absolute;
+            top: 50px;
+            text-shadow: 2px 2px 5px black;
+        }
+        h2 span{
+            animation: color 10s linear infinite;
+        }
+        @keyframes color{
+            0%{
+                color: rgb(255, 0, 0);
+            }
+            20%{
+                color: rgb(255, 191, 0);
+            }
+            40%{
+                color: rgb(0, 255, 251);
+            }
+            60%{
+                color: rgb(200, 0, 255);
+            }
+            80%{
+                color: rgb(255, 0, 204);
+            }
+            100%{
+                color: rgb(255, 0, 0);
+            }
+        }
+        textarea{
+            background: rgba(0, 0, 0, 0.1);
+            width: 80%;
+            border-radius: 10px;
+            height: 60%;
+            font-size: 16px;
+            padding: 20px 10px;            
+            font-weight: 100;
+            scrollbar-width: none;
+            scroll-behavior: smooth;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+        textarea::placeholder{
+            color: aqua;
+        }
+        .btns{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            width: 80%;
+            height: 10%;
+        }
+        select{
+            width: 65%;
+            border-radius: 10px;
+            height: 60%;
+            background: rgba(0,0,0,0.1);
+            background-image: url(./assets/arrow-down.png);
+            background-repeat: no-repeat;
+            background-size: 15px;
+            background-position-x: calc(100% - 15px);
+            background-position-y: 10px;
+            border: 1px solid rgba(0,0,0,0.1);
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+            padding: 5px 10px;
+            appearance: none;
+        }
+        
+        button{
+            width: 30%;
+            height: 60%;
+            border-radius: 10px;
+            background: rgb(243, 89, 58);
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+            padding: 5px;
+            color:white ;
+            font-size: large;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+        }
+        button img{
+            width: 25px;
+        }
+        button:hover{
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Text to speech <span>CONVERTER</span></h2>
+        <textarea name="textarea" id="textarea" placeholder="Enter your Text"></textarea>
+        <div class="btns">
+            <select name="voice" id="voice"></select>
+            <button> <img src="./assets/volume-up.png" alt="">Listen</button>
+        </div>
+    </div>
+    <script>
+        let speech = new SpeechSynthesisUtterance()
+
+        let voices = []
+
+        let voiceSelect = document.querySelector("select")
+
+        window.speechSynthesis.onvoiceschanged = () =>{
+            voices = window.speechSynthesis.getVoices()
+            speech.voice = voices[0]
+
+            voices.forEach((voice, i)=>(voiceSelect.options[i]) = new Option(voice.name, i))
+        }
+
+        voiceSelect.addEventListener('change', ()=>{
+            speech.voice = voices[voiceSelect.value]
+        })
+
+        document.querySelector("button").addEventListener("click",()=>{
+            speech.text = document.querySelector("textarea").value
+            window.speechSynthesis.speak(speech)
+        })
+    </script>
+</body>
+</html>
